@@ -1,0 +1,285 @@
+# Historical figures to search for per country.
+#
+# `iso` is the ISO 3166-1 alpha-2 code used in the Overpass query.
+# `patterns` are case-insensitive substrings matched against street names.
+# `generic_words` are non-name tokens (street/avenue/etc.) that appear in the
+# raw OSM name; `strip_position` tells discover_candidates.py where they sit
+# relative to the person's name so it can strip them off when looking for
+# un-configured candidates:
+#   - "suffix": generic word trails the name   ("Atatürk Bulvarı", "Lincoln Ave")
+#   - "prefix": generic word leads the name    ("Rue Victor Hugo")
+#   - "none":   generic words aren't part of the name tag at all (e.g. Polish
+#               "ulica" is usually a separate tag, not in `name`)
+#
+# This list is a deliberately broad *seed* -- broad enough to sanity-check
+# "is my top-3 hypothesis actually the top 3", not an exhaustive database of
+# every historical figure with a street named after them. Run
+# discover_candidates.py after fetching a country to find people-like street
+# names this list is still missing.
+
+countries:
+  - name: Turkey
+    iso: TR
+    strip_position: suffix
+    generic_words: [sokak, sokağı, sokagi, caddesi, cadde, bulvarı, bulvari, mahallesi, meydanı, meydani]
+    figures:
+      - name: Mustafa Kemal Atatürk
+        patterns: ["atatürk", "ataturk", "mustafa kemal", "gazi mustafa kemal"]
+      - name: İsmet İnönü
+        patterns: ["inönü", "inonu", "ismet inönü"]
+      - name: Fevzi Çakmak
+        patterns: ["fevzi çakmak", "fevzi cakmak"]
+      - name: Fatih Sultan Mehmet
+        patterns: ["fatih sultan mehmet", "fatih sultan mehmed"]
+      - name: Kanuni Sultan Süleyman
+        patterns: ["kanuni", "süleyman", "suleyman"]
+      - name: Yavuz Sultan Selim
+        patterns: ["yavuz sultan selim", "yavuz selim"]
+      - name: Nene Hatun
+        patterns: ["nene hatun"]
+      - name: Mimar Sinan
+        patterns: ["mimar sinan"]
+      - name: Namık Kemal
+        patterns: ["namık kemal", "namik kemal"]
+      - name: Cemal Gürsel
+        patterns: ["cemal gürsel", "cemal gursel"]
+      - name: Celal Bayar
+        patterns: ["celal bayar"]
+      - name: Adnan Menderes
+        patterns: ["adnan menderes"]
+      - name: Turgut Özal
+        patterns: ["turgut özal", "turgut ozal"]
+      - name: Barbaros Hayreddin
+        patterns: ["barbaros"]
+      - name: Mehmet Akif Ersoy
+        patterns: ["mehmet akif", "akif ersoy"]
+      - name: Yunus Emre
+        patterns: ["yunus emre"]
+      - name: Kazım Karabekir
+        patterns: ["kazım karabekir", "kazim karabekir"]
+      - name: Alparslan Türkeş
+        patterns: ["alparslan türkeş", "alparslan turkes"]
+      - name: Zübeyde Hanım
+        patterns: ["zübeyde hanım", "zubeyde hanim"]
+      - name: Uğur Mumcu
+        patterns: ["uğur mumcu", "ugur mumcu"]
+
+  - name: Poland
+    iso: PL
+    strip_position: none
+    generic_words: [ulica, ul, aleja, al, plac]
+    figures:
+      - name: Tadeusz Kościuszko
+        patterns: ["kościuszki", "kosciuszki", "kościuszko"]
+      - name: Jan Paweł II
+        patterns: ["pawła ii", "pawla ii"]
+      - name: Józef Piłsudski
+        patterns: ["piłsudski", "pilsudski"]
+      - name: Adam Mickiewicz
+        patterns: ["mickiewicza"]
+      - name: Henryk Sienkiewicz
+        patterns: ["sienkiewicza"]
+      - name: Juliusz Słowacki
+        patterns: ["słowackiego", "slowackiego"]
+      - name: Władysław Sikorski
+        patterns: ["sikorskiego"]
+      - name: Mikołaj Kopernik
+        patterns: ["kopernika"]
+      - name: Stefan Żeromski
+        patterns: ["żeromskiego", "zeromskiego"]
+      - name: Wincenty Witos
+        patterns: ["witosa"]
+      - name: Maria Konopnicka
+        patterns: ["konopnickiej"]
+      - name: Jan III Sobieski
+        patterns: ["sobieskiego"]
+      - name: Fryderyk Chopin
+        patterns: ["chopina"]
+      - name: Bolesław Chrobry
+        patterns: ["chrobrego"]
+      - name: Jan Kiliński
+        patterns: ["kilińskiego", "kilinskiego"]
+      - name: Jan Kochanowski
+        patterns: ["kochanowskiego"]
+      - name: Stanisław Staszic
+        patterns: ["staszica"]
+      - name: Bolesław Prus
+        patterns: ["prusa"]
+      - name: Kazimierz Wielki
+        patterns: ["kazimierza wielkiego"]
+
+  - name: France
+    iso: FR
+    strip_position: prefix
+    generic_words: [rue, avenue, boulevard, place, impasse, allee, allée, chemin, quai, cours]
+    figures:
+      - name: Charles de Gaulle
+        patterns: ["de gaulle", "charles de gaulle"]
+      - name: Jean Jaurès
+        patterns: ["jean jaures", "jean jaurès", "jaures"]
+      - name: Victor Hugo
+        patterns: ["victor hugo"]
+      - name: Louis Pasteur
+        patterns: ["louis pasteur", "pasteur"]
+      - name: Jeanne d'Arc
+        patterns: ["jeanne d'arc", "jeanne darc"]
+      - name: Napoléon Bonaparte
+        patterns: ["napoleon", "napoléon", "bonaparte"]
+      - name: Voltaire
+        patterns: ["voltaire"]
+      - name: Émile Zola
+        patterns: ["emile zola", "émile zola"]
+      - name: Georges Clemenceau
+        patterns: ["clemenceau"]
+      - name: Jean Moulin
+        patterns: ["jean moulin"]
+      - name: Marie Curie
+        patterns: ["marie curie"]
+      - name: Molière
+        patterns: ["moliere", "molière"]
+      - name: Gambetta
+        patterns: ["gambetta"]
+      - name: Jules Ferry
+        patterns: ["jules ferry"]
+      - name: Aristide Briand
+        patterns: ["aristide briand"]
+      - name: Général Leclerc
+        patterns: ["général leclerc", "general leclerc"]
+
+  - name: United States
+    iso: US
+    strip_position: suffix
+    generic_words: [street, st, avenue, ave, boulevard, blvd, drive, dr, lane, ln, road, rd, court, ct, way, place, pl]
+    figures:
+      - name: Martin Luther King Jr.
+        patterns: ["martin luther king", "mlk"]
+      - name: George Washington
+        patterns: ["washington"]
+      - name: Abraham Lincoln
+        patterns: ["lincoln"]
+      - name: Thomas Jefferson
+        patterns: ["jefferson"]
+      - name: Benjamin Franklin
+        patterns: ["franklin"]
+      - name: John F. Kennedy
+        patterns: ["kennedy", "jfk"]
+      - name: Christopher Columbus
+        patterns: ["columbus"]
+      - name: Theodore Roosevelt
+        patterns: ["roosevelt"]
+      - name: Ulysses S. Grant
+        patterns: ["grant"]
+      - name: James Madison
+        patterns: ["madison"]
+      - name: Andrew Jackson
+        patterns: ["jackson"]
+      - name: Robert E. Lee
+        patterns: ["robert e lee", "lee"]
+      - name: William Penn
+        patterns: ["penn"]
+      - name: John Adams
+        patterns: ["adams"]
+      - name: James Monroe
+        patterns: ["monroe"]
+
+  - name: Portugal
+    iso: PT
+    strip_position: prefix
+    generic_words: [rua, avenida, av, praça, largo, travessa, alameda, estrada, rotunda]
+    figures:
+      - name: Luís de Camões
+        patterns: ["camões", "camoes"]
+      - name: Vasco da Gama
+        patterns: ["vasco da gama"]
+      - name: Infante D. Henrique
+        patterns: ["d. henrique", "dom henrique", "infante d henrique", "henrique o navegador"]
+      - name: D. Afonso Henriques
+        patterns: ["afonso henriques"]
+      - name: Marquês de Pombal
+        patterns: ["marquês de pombal", "marques de pombal"]
+      - name: Fernando Pessoa
+        patterns: ["fernando pessoa"]
+      - name: Eça de Queirós
+        patterns: ["eça de queiros", "eca de queiros", "eça de queirós"]
+      - name: Almeida Garrett
+        patterns: ["almeida garrett"]
+      - name: Bartolomeu Dias
+        patterns: ["bartolomeu dias"]
+      - name: Pedro Álvares Cabral
+        patterns: ["álvares cabral", "alvares cabral"]
+      - name: Nuno Álvares Pereira
+        patterns: ["nuno álvares pereira", "nuno alvares pereira", "nun'álvares"]
+      - name: Humberto Delgado
+        patterns: ["humberto delgado"]
+      - name: Sidónio Pais
+        patterns: ["sidónio pais", "sidonio pais"]
+      - name: Sá Carneiro
+        patterns: ["sá carneiro", "sa carneiro"]
+
+  - name: Spain
+    iso: ES
+    strip_position: prefix
+    generic_words: [calle, c, avenida, av, plaza, pl, paseo, camino, carrer, ronda]
+    figures:
+      - name: Miguel de Cervantes
+        patterns: ["cervantes"]
+      - name: Cristóbal Colón
+        patterns: ["cristóbal colón", "cristobal colon", "colón"]
+      - name: Isabel la Católica / Reyes Católicos
+        patterns: ["reyes católicos", "reyes catolicos", "isabel la católica", "isabel la catolica"]
+      - name: El Cid (Rodrigo Díaz de Vivar)
+        patterns: ["el cid", "rodrigo díaz de vivar", "rodrigo diaz de vivar"]
+      - name: Lope de Vega
+        patterns: ["lope de vega"]
+      - name: Federico García Lorca
+        patterns: ["garcía lorca", "garcia lorca"]
+      - name: Antonio Machado
+        patterns: ["antonio machado"]
+      - name: Santiago Ramón y Cajal
+        patterns: ["ramón y cajal", "ramon y cajal"]
+      - name: Pablo Picasso
+        patterns: ["picasso"]
+      - name: Francisco Franco
+        patterns: ["generalísimo franco", "generalisimo franco", "francisco franco"]
+      - name: Juan Carlos I
+        patterns: ["juan carlos i", "rey juan carlos"]
+      - name: Alfonso XIII
+        patterns: ["alfonso xiii"]
+      - name: Calvo Sotelo
+        patterns: ["calvo sotelo"]
+
+  - name: England
+    iso: GB-ENG
+    # England is a country within the UK, not a sovereign state, so it has
+    # no ISO3166-1 code in OSM. overpass_area is used by fetch_streets.py
+    # instead of the default ISO3166-1 area filter.
+    overpass_area: 'area["name"="England"]["admin_level"="4"]["boundary"="administrative"]'
+    strip_position: suffix
+    generic_words: [street, st, avenue, ave, road, rd, lane, ln, close, drive, dr, way, court, ct, gardens, place, pl, hill, green]
+    figures:
+      - name: Winston Churchill
+        patterns: ["churchill"]
+      - name: William Shakespeare
+        patterns: ["shakespeare"]
+      - name: Horatio Nelson
+        patterns: ["nelson"]
+      - name: Duke of Wellington
+        patterns: ["wellington"]
+      - name: Queen Victoria
+        patterns: ["victoria"]
+      - name: Isambard Kingdom Brunel
+        patterns: ["brunel"]
+      - name: Oliver Cromwell
+        patterns: ["cromwell"]
+      - name: Florence Nightingale
+        patterns: ["nightingale"]
+      - name: Charles Darwin
+        patterns: ["darwin"]
+      - name: Isaac Newton
+        patterns: ["newton"]
+      - name: Alfred the Great
+        patterns: ["king alfred", "alfred the great"]
+      - name: William the Conqueror
+        patterns: ["william the conqueror"]
+      - name: Francis Drake
+        patterns: ["francis drake"]
