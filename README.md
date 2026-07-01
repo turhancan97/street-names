@@ -6,8 +6,6 @@ two places? This project pulls every named street in a country from
 OpenStreetMap and checks how often a curated list of historical figures
 shows up, so the hypothesis can be tested with real data instead of anecdote.
 
-Write-up: [`post/medium-post-draft.md`](post/medium-post-draft.md).
-
 ## How it works
 
 Four small scripts, run in order, one country (ISO 3166-1 code) at a time:
@@ -67,10 +65,7 @@ pip install -r requirements.txt
 The interesting finding isn't just "yes, a few names dominate" — it's that
 countries split into two patterns. Turkey and France have one runaway
 #1 that dwarfs everyone else; Poland, Portugal, and Spain instead spread
-credit across several comparably-ranked figures. See the write-up for the
-full story, including a couple of real bugs caught along the way (a Turkish
-Unicode casing trap, and a silent Overpass timeout that looked like "France
-has 0 streets").
+credit across several comparably-ranked figures.
 
 ## Notes / known limitations
 
@@ -106,7 +101,6 @@ src/
   discover_candidates.py # bias check -> unconfigured person-like names
   match_figures.py       # data/raw -> data/matches/{iso}.csv
   visualize.py           # data/matches -> output/{iso}_top_figures.png
-post/medium-post-draft.md  # the write-up
 data/                  # generated, gitignored
 output/                 # generated, gitignored
 ```
